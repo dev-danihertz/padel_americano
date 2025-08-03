@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Inserir 12 Nomes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    form {
+      max-width: 400px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 10px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .resultado {
+      margin-top: 20px;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+      background: #e9ffe9;
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid #b2ffb2;
+    }
+  </style>
+</head>
+<body>
+  <h1>Inserir 12 Nomes</h1>
+
+  <form id="formNomes">
+    <!-- Campos gerados pelo JS -->
+  </form>
+
+  <div id="resultado" class="resultado" style="display:none;"></div>
+
+  <script>
+    const form = document.getElementById('formNomes');
+
+    // Gerar os 12 campos
+    for (let i = 1; i <= 12; i++) {
+      const label = document.createElement('label');
+      label.textContent = `Nome ${i}:`;
+
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.name = `nome${i}`;
+      input.required = true;
+
+      form.appendChild(label);
+      form.appendChild(input);
+    }
+
+    // Botão de envio
+    const botao = document.createElement('button');
+    botao.type = 'submit';
+    botao.textContent = 'Salvar Nomes';
+    form.appendChild(botao);
+
+    // Manipular envio
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const nomes = [];
+
+      for (let i = 1; i <= 12; i++) {
+        const nome = form.elements[`nome${i}`].value.trim();
+        nomes.push(nome);
+      }
+
+      // Armazenado em memória (array)
+      console.log('Nomes:', nomes);
+
+      // Exibir na tela
+      const resultado = document.getElementById('resultado');
+      resultado.innerHTML = `<strong>Nomes cadastrados:</strong><br>${nomes.map((n, i) => `${i + 1}. ${n}`).join('<br>')}`;
+      resultado.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
+
+

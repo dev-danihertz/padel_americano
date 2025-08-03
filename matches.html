@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Matches</title>
+</head>
+<body>
+  <h1>Matches</h1>
+  <h2>Round 1</h2>
+  <ul id="matches" style="list-style: none; padding: 0;"></ul>
+  <button onclick="saveResults('matches', '')">Gravar resultados</button>
+  <h2>Round 2</h2>
+  <ul id="matches2" style="list-style: none; padding: 0;"></ul>
+  <button onclick="saveResults('matches2', 'r2-')">Gravar resultados</button>
+  <h2>Round 3</h2>
+  <ul id="matches3" style="list-style: none; padding: 0;"></ul>
+  <button onclick="saveResults('matches3', 'r3-')">Gravar resultados</button>
+  <h2>Round 4</h2>
+  <ul id="matches4" style="list-style: none; padding: 0;"></ul>
+  <button onclick="saveResults('matches4', 'r4-')">Gravar resultados</button>
+  <h2>Round 5</h2>
+  <ul id="matches5" style="list-style: none; padding: 0;"></ul>
+  <button onclick="saveResults('matches5', 'r5-')">Gravar resultados</button>
+  <h2>Round 6</h2>
+  <ul id="matches6" style="list-style: none; padding: 0;"></ul>
+  <button onclick="saveResults('matches6', 'r6-')">Gravar resultados</button>
+  <h2>Round 7</h2>
+  <ul id="matches7" style="list-style: none; padding: 0;"></ul>
+  <button onclick="saveResults('matches7', 'r7-')">Gravar resultados</button>
+  <h2>Round 8</h2>
+  <ul id="matches8" style="list-style: none; padding: 0;"></ul>
+  <button onclick="saveResults('matches8', 'r8-')">Gravar resultados</button>
+  <h2>Round 9</h2>
+  <ul id="matches9" style="list-style: none; padding: 0;"></ul>
+  <button onclick="saveResults('matches9', 'r9-')">Gravar resultados</button>
+  <h2>Round 10</h2>
+  <ul id="matches10" style="list-style: none; padding: 0;"></ul>
+  <button onclick="saveResults('matches10', 'r10-')">Gravar resultados</button>
+  <h2>Round 11</h2>
+  <ul id="matches11" style="list-style: none; padding: 0;"></ul>
+  <button onclick="saveResults('matches11', 'r11-')">Gravar resultados</button>
+
+  <script src="matches-data.js"></script>
+  <script>
+    // Lista com 12 nomes
+    const players = [
+      "Ana",     // 1
+      "Bruno",   // 2
+      "Carla",   // 3
+      "Diego",   // 4
+      "Eduarda", // 5
+      "Fábio",   // 6
+      "Gabriela",// 7
+      "Henrique",// 8
+      "Isabela", // 9
+      "João",    // 10
+      "Larissa", // 11
+      "Marcos"   // 12
+    ];
+
+    // Função para renderizar rodadas
+    function renderMatches(roundMatches, ulId, roundPrefix) {
+      const matchesList = document.getElementById(ulId);
+      roundMatches.forEach((game, i) => {
+        const team1 = game[0].map(n => players[n-1]).join(' & ');
+        const team2 = game[1].map(n => players[n-1]).join(' & ');
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <table>
+            <tr>
+              <td style="color: #888; padding-right: 15px; min-width:70px; text-align:right;">Court ${i+1}</td>
+              <td style="text-align:right; min-width:120px;">${team1}</td>
+              <td>
+                <input type="text" size="2" placeholder="0" class="score" id="score1-${roundPrefix}${i}" style="text-align:center;">
+              </td>
+              <td style="padding: 0 10px; text-align:center;">vs</td>
+              <td>
+                <input type="text" size="2" placeholder="0" class="score" id="score2-${roundPrefix}${i}" style="text-align:center;">
+              </td>
+              <td style="text-align:left; min-width:120px;">${team2}</td>
+            </tr>
+          </table>
+        `;
+        matchesList.appendChild(li);
+      });
+    }
+
+    renderMatches(matches, "matches", "");
+    renderMatches(matches2, "matches2", "r2-");
+    renderMatches(matches3, "matches3", "r3-");
+    renderMatches(matches4, "matches4", "r4-");
+    renderMatches(matches5, "matches5", "r5-");
+    renderMatches(matches6, "matches6", "r6-");
+    renderMatches(matches7, "matches7", "r7-");
+    renderMatches(matches8, "matches8", "r8-");
+    renderMatches(matches9, "matches9", "r9-");
+    renderMatches(matches10, "matches10", "r10-");
+    renderMatches(matches11, "matches11", "r11-");
+
+    function saveResults(ulId, roundPrefix) {
+      const ul = document.getElementById(ulId);
+      const scores = [];
+      for (let i = 0; i < 3; i++) {
+        const score1 = document.getElementById(`score1-${roundPrefix}${i}`).value;
+        const score2 = document.getElementById(`score2-${roundPrefix}${i}`).value;
+        scores.push({ court: i+1, score1, score2 });
+      }
+      // Aqui você pode salvar, exibir ou enviar os resultados como quiser
+      alert("Resultados salvos para " + ulId + ":\n" + JSON.stringify(scores, null, 2));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tela 2 - Embaralhar Nomes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      padding: 20px;
+      text-align: center;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background-color: #fff;
+      margin: 6px auto;
+      padding: 10px;
+      border-radius: 5px;
+      max-width: 300px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #007bff;
+      border: none;
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <h1>Lista de Nomes</h1>
+  <ul id="listaNomes"></ul>
+
+  <button id="embaralharBtn">Embaralhar</button>
+
+  <script>
+    const nomes = [
+      "Ana", "Bruno", "Carla", "Diego",
+      "Elaine", "Fabio", "Gabriela", "Henrique",
+      "Isabela", "João", "Karen", "Lucas"
+    ];
+
+    const lista = document.getElementById('listaNomes');
+
+    function renderizarLista(nomesArray) {
+      lista.innerHTML = ""; // Limpa a lista atual
+      nomesArray.forEach((nome, index) => {
+        const li = document.createElement('li');
+        li.textContent = `${index + 1}. ${nome}`;
+        lista.appendChild(li);
+      });
+    }
+
+    function embaralharArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    document.getElementById('embaralharBtn').addEventListener('click', () => {
+      const nomesEmbaralhados = embaralharArray([...nomes]); // cópia embaralhada
+      renderizarLista(nomesEmbaralhados);
+    });
+
+    // Renderizar inicialmente
+    renderizarLista(nomes);
+  </script>
+</body>
+</html>
+
+
